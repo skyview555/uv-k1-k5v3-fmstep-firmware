@@ -225,13 +225,13 @@ int FM_CheckFrequencyLock(uint16_t Frequency, uint16_t LowerLimit)
         RETURN(-1);
 
     // Scanning upward: previous deviation was negative (bit 11 set) or near zero
-    if (Frequency > LowerLimit && (Frequency - BK1080_BaseFrequency) == 1) {
+    if (Frequency > LowerLimit && (uint16_t)(Frequency - BK1080_BaseFrequency - 1u) < 4u * BK1080_FREQ_STEP) {
         if (BK1080_FrequencyDeviation & 0x800 || BK1080_FrequencyDeviation < 20)
             RETURN(-1);
     }
 
     // Scanning downward: previous deviation was positive or saturated high
-    if (Frequency >= LowerLimit && (BK1080_BaseFrequency - Frequency) == 1) {
+    if (Frequency >= LowerLimit && (uint16_t)(BK1080_BaseFrequency - Frequency - 1u) < 4u * BK1080_FREQ_STEP) {
         if ((BK1080_FrequencyDeviation & 0x800) == 0 || BK1080_FrequencyDeviation > 4075)
             RETURN(-1);
     }

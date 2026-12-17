@@ -21,6 +21,22 @@
 #include <stdint.h>
 #include "driver/bk1080-regs.h"
 
+// TH 50 kHz mod: FM frequencies are stored in 10 kHz units (10125 = 101.25 MHz)
+// and the BK1080 is tuned with a 50 kHz channel spacing.
+// The legacy resident FM screen (ENABLE_FMRADIO_EMBEDDED, Service edition) keeps
+// the official 100 kHz units and spacing.
+#ifdef ENABLE_FMRADIO_EMBEDDED
+#define BK1080_FREQ_STEP   1u      // one 100 kHz channel, in 100 kHz units
+#define BK1080_FREQ_SCALE  1u      // band limits in 100 kHz units
+#define BK1080_SPACE_BITS  0b01u   // SPACE = 100 kHz
+#define BK1080_REG05_VOL   0x0A1Fu
+#else
+#define BK1080_FREQ_STEP   5u      // one 50 kHz channel, in 10 kHz units
+#define BK1080_FREQ_SCALE  10u     // band limits in 10 kHz units
+#define BK1080_SPACE_BITS  0b10u   // SPACE = 50 kHz
+#define BK1080_REG05_VOL   0x0A2Fu
+#endif
+
 extern uint16_t BK1080_BaseFrequency;
 extern uint16_t BK1080_FrequencyDeviation;
 

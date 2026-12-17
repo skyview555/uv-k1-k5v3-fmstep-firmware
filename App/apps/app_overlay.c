@@ -1137,7 +1137,21 @@ static void app_fm_exit(void)
     BK1080_Init0();
     BK4819_PickRXFilterPathBasedOnFrequency(gRxVfo->pRX->Frequency);   /* restore RX filter */
 }
-static int8_t   app_fm_valid(uint16_t f, uint16_t lo) { return (int8_t)FM_CheckFrequencyLock(f, lo); }
+/* fmstep: fm_valid(0xFFFF, n) is a side-effect-free signal probe (the official
+ * firmware never gets this call: FM Step only sends it on the fmstep firmware).
+ *   n = 0: RSSI in dBuV (REG0A[7:0], 0..75) · n = 1: SNR (REG07[3:0]) ·
+ *   n = 2: stereo indicator (REG0A bit 8). Returned as a byte. */
+#define APP_FM_PROBE 0xFFFFu
+static int8_t   app_fm_valid(uint16_t f, uint16_t lo)
+{
+    if (f == APP_FM_PROBE) {
+        if (lo == 0u) return (int8_t)(uint8_t)BK1080_REG_10_GET_RSSI(BK1080_ReadRegister(BK1080_REG_10));
+        if (lo == 1u) return (int8_t)BK1080_REG_07_GET_SNR(BK1080_ReadRegister(BK1080_REG_07));
+        if (lo == 2u) return (int8_t)((BK1080_ReadRegister(BK1080_REG_10) >> 8) & 1u);
+        return 0;
+    }
+    return (int8_t)FM_CheckFrequencyLock(f, lo);
+}
 
 static void app_fm_state(app_fm_state_t *s, bool write)
 {

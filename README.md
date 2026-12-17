@@ -1,3 +1,16 @@
+# fmstep fork: FM broadcast with a selectable step
+
+This is a personal fork of [armel/uv-k1-k5v3-firmware-custom](https://github.com/armel/uv-k1-k5v3-firmware-custom) (F4HWN Fusion). It changes only the FM broadcast receiver; everything else is the official firmware.
+
+- **50 kHz FM step**: the BK1080 FM chip is tuned with 50 kHz spacing and FM frequencies are kept in 10 kHz units, so stations such as 101.25 or 98.25 MHz can be tuned exactly. The official firmware tunes in 100 kHz steps only.
+- **FM Step app** (`App/apps/fmstep`): Broadcast FM with a 50 / 100 / 200 kHz step (`F` + `2`) and a signal readout on the status line: `ST`/`MN` and `SNR:RSSI` (RSSI in dBuV). See [its README](App/apps/fmstep/README.md).
+- On this firmware use **FM Step**, not the official **Broadcast FM** app (it expects 100 kHz units). FM memories from the official firmware or CHIRP must be saved again.
+- FM Step also runs on the official firmware, with 100 / 200 kHz steps and no signal readout.
+
+Builds: every push to `main` builds the firmware and the apps in GitHub Actions (download `firmware-artifact`: `build/Fusion/f4hwn.fusion.bin` and `build/Apps/FMStep.app`). Back up your calibration before flashing; going back is a normal flash of the official firmware.
+
+---
+
 # Stats
 
 ![Alt](https://repobeats.axiom.co/api/embed/ecdd86aa536b716f088339a0c5ee734558f78c28.svg "Repobeats analytics image")

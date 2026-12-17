@@ -843,7 +843,10 @@ void ACTION_Mute(void)
 
     // Update the registers
     #ifdef ENABLE_FMRADIO_EMBEDDED
-        BK1080_WriteRegister(BK1080_REG_05_SYSTEM_CONFIGURATION2, gMute ? 0x0A10 : 0x0A1F);
+        {   // keep band and 50 kHz spacing bits, only change the volume nibble
+            uint16_t r5 = BK1080_ReadRegister(BK1080_REG_05_SYSTEM_CONFIGURATION2);
+            BK1080_WriteRegister(BK1080_REG_05_SYSTEM_CONFIGURATION2, (r5 & ~0x000Fu) | (gMute ? 0x0 : 0xF));
+        }
     #endif
     gEeprom.VOLUME_GAIN = gMute ? 0 : gEeprom.VOLUME_GAIN_BACKUP;
     BK4819_SetRxAudioGain();
