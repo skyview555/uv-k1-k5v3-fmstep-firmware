@@ -675,3 +675,4 @@ The M5Stack companion apps in `tools/m5stack/` (Tab5 and Cardputer K1Viewer)
 are not covered by this license: they are distributed under the GNU General
 Public License version 3 or later. See the `LICENSE` file in each of their
 folders.
+
